@@ -73,8 +73,8 @@ section{padding-bottom:64px;box-sizing:border-box}
 <section style="--bg:url('https://i.pinimg.com/originals/e9/72/03/e97203942ff5a14bb7f20415b199428f.jpg')"><i class="ball" style="left:8%;height:10vh;--c:#ff5475;animation-delay:-2s"></i><i class="ball" style="left:90%;height:15vh;--c:#ffb3c1;animation-delay:-0s"></i><h2>A letter to my luv</h2><p>Ashline, my luv, my Mummy, my baby, you came at the end of 2026 and changed how I see my future. I want to start 2027 with you and finish 2027 with you. I will wait for you, support you, and wish you success in every exam. I love you. 💙</p><h2>Yours, Myles Munroe</h2></section>
 </main>
 <footer><span class="arrow">Swipe up<br>︽</span><span class="love">I love you, Mummy 💙</span></footer>
-<button class="music-toggle" id="music-toggle" type="button" aria-label="Unmute Forever by Barbara Mason">🔊 Tap for sound</button>
-<audio id="music-player" src="https://p.scdn.co/mp3-preview/0543e8a7bab296aada312cf7226306a978c9ec8c" muted autoplay loop preload="auto" aria-hidden="true"></audio>
+<button class="music-toggle" id="music-toggle" type="button" aria-label="Unmute What If by Sncr">🔊 Tap for sound</button>
+<audio id="music-player" src="https://p.scdn.co/mp3-preview/d1c9d0a6cf0ee0d6942f729a4522da5c01d2b07a" muted autoplay loop preload="auto" aria-hidden="true"></audio>
 <script>
 const c=document.getElementById('sky'),x=c.getContext('2d');
 const colors=['#ff5475','#c52848','#8f1230','#f3a6b8','#ffffff','#ffb3c1'];
@@ -105,9 +105,9 @@ m.tabIndex=0;m.focus();
 const musicToggle=document.getElementById('music-toggle'),musicPlayer=document.getElementById('music-player');
 let musicPlaying=false,musicMuted=true;
 function updateMusic(){
-  if(musicMuted){musicToggle.textContent='🔊 Tap for sound';musicToggle.setAttribute('aria-label','Unmute Forever by Barbara Mason')}
-  else if(musicPlaying){musicToggle.textContent='Ⅱ Pause music';musicToggle.setAttribute('aria-label','Pause Forever by Barbara Mason')}
-  else{musicToggle.textContent='♫ Tap to play music';musicToggle.setAttribute('aria-label','Play Forever by Barbara Mason')}
+  if(musicMuted){musicToggle.textContent='🔊 Tap for sound';musicToggle.setAttribute('aria-label','Unmute What If by Sncr')}
+  else if(musicPlaying){musicToggle.textContent='Ⅱ Pause music';musicToggle.setAttribute('aria-label','Pause What If by Sncr')}
+  else{musicToggle.textContent='♫ Tap to play music';musicToggle.setAttribute('aria-label','Play What If by Sncr')}
 }
 musicPlayer.addEventListener('playing',()=>{musicPlaying=true;updateMusic()});
 musicPlayer.addEventListener('pause',()=>{musicPlaying=false;updateMusic()});

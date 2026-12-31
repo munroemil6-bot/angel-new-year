@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year, Chiquita</title>
+<meta name="claude:search" content="A New Year 2027 greeting you swipe up through on a phone or laptop: an ornament card, red-edged photo slides with tags, then a love letter, over blue fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 80% 60%,#0a6fd0,#08205f 55%,#030a2a);color:#eef6ff;font-family:'Cormorant Garamond',Georgia,serif;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+main{position:relative;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+section{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;position:relative;isolation:isolate}
+section::before{content:"";position:absolute;inset:0;z-index:-3;background-image:linear-gradient(105deg,#030a2af2 0%,#08205fda 40%,#08205f66 72%,#030a2a80),var(--bg);background-size:cover;background-position:center;filter:saturate(.85) contrast(1.05);transform:scale(1.02)}
+section::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 50% 35%,transparent 15%,#030a2a80 75%),linear-gradient(to bottom,#030a2a18,#030a2a55);pointer-events:none}
+section>*:not(.ball){opacity:0;transform:translateY(40px) scale(.9);transition:.9s}
+section.on>*:not(.ball){opacity:1;transform:none}
+h1,h2{font-family:'Parisienne',cursive;font-weight:400;margin:0}
+h1{font-size:clamp(2.6rem,11vw,5rem)}h2{font-size:2.6rem}
+.year{font-size:clamp(5rem,28vw,11rem);line-height:1;letter-spacing:.04em;text-shadow:0 8px 30px #02091e}
+p{font-size:1.4rem;max-width:28ch;margin:0;padding:0 20px;text-shadow:0 2px 12px #02091e}
+.ball{position:absolute;top:0;width:2px;background:#cfe4ff99;animation:sway 4s ease-in-out infinite alternate;transform-origin:top}
+.ball:after{content:"";position:absolute;bottom:-52px;left:-27px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 40%,#06205a)}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+.photo{width:min(68vw,40vh);aspect-ratio:4/5;border:8px solid #eef6ff;outline:4px solid #e0354b;box-shadow:0 18px 40px #0008;rotate:-3deg;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#3f8fe0,#0a1b55);backdrop-filter:blur(6px)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.tag{background:#c4213a;padding:6px 22px;border-radius:30px;font-size:1.3rem}
+footer{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));pointer-events:none;font-size:1.1rem;line-height:1.1}
+.arrow{display:block;animation:bounce 1.2s ease-in-out infinite}
+.love{display:none;font:2.2rem 'Parisienne',cursive;text-shadow:0 0 16px #e0354b}
+.end .arrow{display:none}.end .love{display:block}
+@keyframes bounce{50%{translate:0 -10px}}
+section{padding-bottom:64px;box-sizing:border-box}
+.photo{width:min(64vw,36vh)}
+.gojo-star{position:absolute;inset:0 0 0 43%;z-index:-1;overflow:hidden;opacity:.92}
+.gojo-star img{width:100%;height:100%;object-fit:cover;object-position:38% center;filter:saturate(.9) contrast(1.08)}
+.gojo-star::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#030a2a 0%,#030a2a55 24%,transparent 58%),linear-gradient(to top,#030a2ad9,transparent 55%)}
+.hero-copy{position:relative;z-index:2;width:min(92%,700px)}
+.hero-copy p,.hero-copy h1,.hero-copy .year{position:relative}
+.hero-copy p:first-child{letter-spacing:.18em;text-transform:uppercase;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){.ball,.arrow{animation:none}section>*{transition:none!important}}
+@media(max-width:700px){
+  section::before{background-image:linear-gradient(to bottom,#030a2aee 0%,#08205fbb 55%,#030a2ae8),var(--bg);background-position:center}
+  .gojo-star{inset:30% 0 0 0;opacity:.62}
+  .gojo-star img{object-position:45% center}
+  .gojo-star::after{background:linear-gradient(to bottom,#030a2a 0%,#030a2a33 35%,#030a2a55 75%,#030a2a 100%)}
+  .hero-copy{margin-top:-18vh}
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+<section style="--bg:url('https://i.pinimg.com/736x/1c/ee/f1/1ceef1a5e8b2ee5b5f174b35916a9cd8.jpg')">
+  <div class="gojo-star"><img src="https://i.pinimg.com/originals/e9/72/03/e97203942ff5a14bb7f20415b199428f.jpg" alt="Gojo Satoru anime artwork"></div>
+  <i class="ball" style="left:10%;height:14vh;--c:#dfe8f5;animation-delay:-1s"></i><i class="ball" style="left:84%;height:9vh;--c:#4f9bff;animation-delay:-2s"></i><i class="ball" style="left:93%;height:24vh;--c:#dfe8f5;animation-delay:-3s"></i>
+  <div class="hero-copy"><p>To my Chiquita</p><div class="year">2027</div><h1>Happy New Year</h1><p>May this year bring you joy, health and every dream you hold. Swipe up, my love.</p></div>
+</section>
+<section style="--bg:url('https://i.pinimg.com/736x/1c/ee/f1/1ceef1a5e8b2ee5b5f174b35916a9cd8.jpg')"><div class="photo" style="rotate:-3deg"><p>Your photo here</p></div><span class="tag">That smile</span><p>My favourite thing to see.</p></section>
+<section style="--bg:url('https://i.pinimg.com/originals/06/05/5a/06055ab9df8768d9c70d3c4bcfce8791.jpg')"><div class="photo" style="rotate:3deg"><p>Your photo here</p></div><span class="tag">You and me</span><p>My favourite place is beside you.</p></section>
+<section style="--bg:url('https://i.pinimg.com/originals/b4/90/fc/b490fcd1731be68fbde8afe7726263a3.png')"><div class="photo" style="rotate:-2deg"><p>Your photo here</p></div><span class="tag">Forever mine</span><p>Here is to many more memories.</p></section>
+<section style="--bg:url('https://i.pinimg.com/originals/e9/72/03/e97203942ff5a14bb7f20415b199428f.jpg')"><i class="ball" style="left:8%;height:10vh;--c:#4f9bff;animation-delay:-2s"></i><i class="ball" style="left:90%;height:15vh;--c:#dfe8f5;animation-delay:-0s"></i><h2>A letter to you</h2><p>My love, thank you for every smile and every moment. This year I want more laughs, more memories and more of you. I love you. 💙</p><h2>Yours, always</h2></section>
+</main>
+<footer><span class="arrow">Swipe up<br>︽</span><span class="love">I love you 💙</span></footer>
+<script>
+const c=document.getElementById('sky'),x=c.getContext('2d');
+const colors=['#5ec8ff','#8ab4ff','#c3a6ff','#63f0e0','#ffffff','#f3b6e8'];
+let dots=[];
+function size(){c.width=innerWidth;c.height=innerHeight}
+size();addEventListener('resize',size);
+function burst(px,py){
+  const col=colors[Math.random()*colors.length|0];
+  for(let i=0;i<70;i++){const a=Math.random()*6.283,s=Math.random()*4+1;
+    dots.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,col})}
+}
+const random=()=>burst(Math.random()*c.width,Math.random()*c.height*.6);
+addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
+function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  dots=dots.filter(d=>d.life>0);
+  for(const d of dots){d.x+=d.vx;d.y+=d.vy;d.vx*=.97;d.vy=d.vy*.97+.04;d.life-=.012;
+    x.globalAlpha=Math.max(d.life,0);x.fillStyle=d.col;x.beginPath();x.arc(d.x,d.y,2.2,0,6.283);x.fill()}
+  requestAnimationFrame(draw);
+}
+draw();random();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(random,900);
+const m=document.querySelector('main'),s=[...m.children];
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.intersectionRatio>.5)),{root:m,threshold:.5});
+s.forEach(e=>io.observe(e));
+m.addEventListener('scroll',()=>document.querySelector('footer').classList.toggle('end',m.scrollTop+m.clientHeight>=m.scrollHeight-m.clientHeight/2));
+m.tabIndex=0;m.focus();
+</script>
+</body>
+</html>
